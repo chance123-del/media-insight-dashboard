@@ -4,6 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
+from contracts import validate_analysis
+
 
 PAGE = """<!doctype html>
 <html lang="zh-CN">
@@ -148,8 +150,7 @@ def main():
     args = parser.parse_args()
 
     data = json.loads(args.analysis.read_text(encoding="utf-8"))
-    if not isinstance(data, dict):
-        raise ValueError("analysis JSON must be an object")
+    validate_analysis(data)
     target = write_dashboard(data, args.output)
     print(f"Created {target}")
 

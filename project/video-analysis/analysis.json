@@ -4,7 +4,11 @@
     "name": "724723783.mp4",
     "duration": "00:03:03",
     "language": "zh-CN",
-    "method": "基于 qwen3-omni-flash 的视频多模态分析（非逐字转写）"
+    "method": "基于 qwen3-omni-flash 的视频多模态分析（非逐字转写）",
+    "evidence": {
+      "level": "model_derived",
+      "method": "基于 qwen3-omni-flash 的视频多模态分析（非逐字转写）"
+    }
   },
   "summary": {
     "headline": "视频聚焦 2026 世界人工智能大会开幕报道，强调 AI 落地应用、全球合作与治理并重。",
@@ -18,13 +22,21 @@
       "主持人现场解读大会主题、会场信息与开幕安排。",
       "画面集中展示机器人、仓储自动化与终端应用场景。",
       "报道预告国家主席习近平将在开幕式发表主旨讲话。"
-    ]
+    ],
+    "evidence": {
+      "level": "model_derived",
+      "method": "基于 qwen3-omni-flash 的视频多模态分析（非逐字转写）"
+    }
   },
   "speakers": [
     {
       "name": "康辉",
       "role": "主持人/记者",
-      "focus": "串联大会背景、主题变化、机器人应用展示与全球治理含义。"
+      "focus": "串联大会背景、主题变化、机器人应用展示与全球治理含义。",
+      "evidence": {
+        "level": "model_derived",
+        "method": "基于 qwen3-omni-flash 的视频多模态分析（非逐字转写）"
+      }
     }
   ],
   "highlights": [
@@ -35,7 +47,11 @@
       "end": "00:00:17",
       "clip": "clips/opening-overview.mp4",
       "quote": "2026世界人工智能大会暨人工智能全球治理高级别会议在上海举行。",
-      "why": "明确交代视频主题、地点与报道基调。"
+      "why": "明确交代视频主题、地点与报道基调。",
+      "evidence": {
+        "level": "model_derived",
+        "method": "基于 qwen3-omni-flash 的视频多模态分析（非逐字转写）"
+      }
     },
     {
       "title": "机器人与场景化应用展示",
@@ -44,7 +60,11 @@
       "end": "00:00:35",
       "clip": "clips/robot-showcase.mp4",
       "quote": "人形机器人从展品变成服务志愿者。",
-      "why": "最直观展示大会强调的 AI 落地应用。"
+      "why": "最直观展示大会强调的 AI 落地应用。",
+      "evidence": {
+        "level": "model_derived",
+        "method": "基于 qwen3-omni-flash 的视频多模态分析（非逐字转写）"
+      }
     },
     {
       "title": "智能伙伴与治理合作",
@@ -53,7 +73,11 @@
       "end": "00:02:09",
       "clip": "clips/governance-theme.mp4",
       "quote": "智能伙伴 同创未来。",
-      "why": "集中解释大会主题里“伙伴”同时指向技术协作与全球治理协作。"
+      "why": "集中解释大会主题里“伙伴”同时指向技术协作与全球治理协作。",
+      "evidence": {
+        "level": "model_derived",
+        "method": "基于 qwen3-omni-flash 的视频多模态分析（非逐字转写）"
+      }
     },
     {
       "title": "开幕式主旨讲话预告",
@@ -62,7 +86,11 @@
       "end": "00:02:40",
       "clip": "clips/keynote-preview.mp4",
       "quote": "将发表主旨讲话。",
-      "why": "收束报道重点，落到开幕式核心政治与政策信息。"
+      "why": "收束报道重点，落到开幕式核心政治与政策信息。",
+      "evidence": {
+        "level": "model_derived",
+        "method": "基于 qwen3-omni-flash 的视频多模态分析（非逐字转写）"
+      }
     }
   ],
   "timeline": [
@@ -70,37 +98,61 @@
       "time": "00:00:00",
       "speaker": "康辉",
       "title": "大会开场信息",
-      "detail": "在上海地标与会场外景前，主持人交代 2026 世界人工智能大会的开幕信息。"
+      "detail": "在上海地标与会场外景前，主持人交代 2026 世界人工智能大会的开幕信息。",
+      "evidence": {
+        "level": "model_derived",
+        "method": "基于 qwen3-omni-flash 的视频多模态分析（非逐字转写）"
+      }
     },
     {
       "time": "00:00:13",
       "speaker": "康辉",
       "title": "进入会场主舞台",
-      "detail": "画面切入主舞台与会场布置，强化大会正式开幕氛围。"
+      "detail": "画面切入主舞台与会场布置，强化大会正式开幕氛围。",
+      "evidence": {
+        "level": "model_derived",
+        "method": "基于 qwen3-omni-flash 的视频多模态分析（非逐字转写）"
+      }
     },
     {
       "time": "00:00:22",
       "speaker": "康辉",
       "title": "机器人应用展示",
-      "detail": "仓储机械臂、人形机器人与会议服务画面，支撑“应用落地”主线。"
+      "detail": "仓储机械臂、人形机器人与会议服务画面，支撑“应用落地”主线。",
+      "evidence": {
+        "level": "model_derived",
+        "method": "基于 qwen3-omni-flash 的视频多模态分析（非逐字转写）"
+      }
     },
     {
       "time": "00:01:43",
       "speaker": "康辉",
       "title": "解释大会主题",
-      "detail": "“智能伙伴 同创未来”被解读为技术协作与国际治理协作的双重含义。"
+      "detail": "“智能伙伴 同创未来”被解读为技术协作与国际治理协作的双重含义。",
+      "evidence": {
+        "level": "model_derived",
+        "method": "基于 qwen3-omni-flash 的视频多模态分析（非逐字转写）"
+      }
     },
     {
       "time": "00:02:09",
       "speaker": "康辉",
       "title": "全球治理与合作",
-      "detail": "报道强调 AI 发展与安全并重，国际社会需要以伙伴关系推动治理共识。"
+      "detail": "报道强调 AI 发展与安全并重，国际社会需要以伙伴关系推动治理共识。",
+      "evidence": {
+        "level": "model_derived",
+        "method": "基于 qwen3-omni-flash 的视频多模态分析（非逐字转写）"
+      }
     },
     {
       "time": "00:02:29",
       "speaker": "康辉",
       "title": "主旨讲话预告",
-      "detail": "主持人提到国家主席习近平将在开幕式发表主旨讲话，点明后续关注焦点。"
+      "detail": "主持人提到国家主席习近平将在开幕式发表主旨讲话，点明后续关注焦点。",
+      "evidence": {
+        "level": "model_derived",
+        "method": "基于 qwen3-omni-flash 的视频多模态分析（非逐字转写）"
+      }
     }
   ],
   "mindmap": [
@@ -143,5 +195,6 @@
     "本次结果基于公司网关上的 qwen3-omni-flash 对视频分段的多模态理解生成。",
     "由于网关未开放 /audio/transcriptions，可交付结果不是逐字稿，而是结构化纪要与重点片段。",
     "重点片段已使用本地 ffmpeg 静态二进制从原视频裁出。"
-  ]
+  ],
+  "contract_version": "1.0"
 }

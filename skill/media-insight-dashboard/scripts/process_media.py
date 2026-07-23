@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 from build_dashboard import write_dashboard
+from contracts import CONTRACT_VERSION, evidence, validate_analysis
 from transcribe_media import get_setting, normalize as normalize_transcription
 
 
@@ -143,6 +144,8 @@ def request_json(client, model, messages):
 
 
 def normalize_analysis(data, media_name, duration_text, language, method):
+    evidence_level = "transcript_verified" if "转写" in method else "model_derived"
+    evidence_method = method
     source = data.get("source") if isinstance(data.get("source"), dict) else {}
     summary = data.get("summary") if isinstance(data.get("summary"), dict) else {}
 
@@ -226,23 +229,27 @@ def normalize_analysis(data, media_name, duration_text, language, method):
 
     notes = [clean_text(item) for item in as_list(data.get("notes") or data.get("confidence_notes")) if clean_text(item)]
 
+    shared_evidence = evidence(evidence_level, evidence_method)
     return {
+        "contract_version": CONTRACT_VERSION,
         "title": clean_text(data.get("title") or media_name),
         "source": {
             "name": clean_text(source.get("name") or media_name),
             "duration": clean_text(source.get("duration") or duration_text),
             "language": clean_text(source.get("language") or language or "unknown"),
             "method": clean_text(source.get("method") or method),
+            "evidence": shared_evidence,
         },
         "summary": {
             "headline": clean_text(summary.get("headline") or data.get("headline") or "Media summary"),
             "overview": clean_text(summary.get("overview") or data.get("overview")),
             "decisions": [clean_text(item) for item in as_list(summary.get("decisions") or data.get("decisions")) if clean_text(item)],
             "actions": [clean_text(item) for item in as_list(summary.get("actions") or data.get("actions")) if clean_text(item)],
+            "evidence": shared_evidence,
         },
-        "speakers": speakers,
-        "highlights": highlights,
-        "timeline": timeline,
+        "speakers": [{**item, "evidence": shared_evidence} for item in speakers],
+        "highlights": [{**item, "evidence": shared_evidence} for item in highlights],
+        "timeline": [{**item, "evidence": shared_evidence} for item in timeline],
         "mindmap": mindmap,
         "notes": notes,
     }
@@ -490,10 +497,13 @@ def main():
     parser.add_argument("--ffmpeg")
     parser.add_argument("--ffprobe")
     parser.add_argument("--skip-clips", action="store_true")
+    parser.add_argument("--allow-cloud-processing", action="store_true", help="Explicitly allow media to be sent to a configured model provider.")
     args = parser.parse_args()
 
     if not args.media.is_file():
         raise FileNotFoundError(args.media)
+    if not args.allow_cloud_processing:
+        raise PermissionError("Cloud processing is disabled. Re-run with --allow-cloud-processing after confirming that this media may be sent to the configured model provider.")
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     client = get_client()
@@ -544,6 +554,7 @@ def main():
 
     analysis_path = args.output_dir / "analysis.json"
     report_path = args.output_dir / "report.md"
+    validate_analysis(analysis)
     write_json(analysis_path, analysis)
     report_path.write_text(build_report(analysis), encoding="utf-8")
     dashboard_path = write_dashboard(analysis, args.output_dir / "dashboard")

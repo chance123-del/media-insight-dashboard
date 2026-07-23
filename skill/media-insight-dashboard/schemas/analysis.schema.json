@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://media-insight-dashboard/schemas/analysis.schema.json",
+  "title": "Media Insight Analysis",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "title", "source", "summary", "speakers", "highlights", "timeline", "mindmap", "notes"],
+  "definitions": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "method"],
+      "properties": {
+        "level": {"type": "string", "enum": ["transcript_verified", "model_derived", "unknown"]},
+        "method": {"type": "string", "minLength": 1},
+        "references": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "timestamp": {"type": "string", "pattern": "^\\d{2}:\\d{2}:\\d{2}$"}
+  },
+  "properties": {
+    "contract_version": {"const": "1.0"},
+    "title": {"type": "string", "minLength": 1},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "duration", "language", "method", "evidence"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "duration": {"$ref": "#/definitions/timestamp"},
+        "language": {"type": "string", "minLength": 1},
+        "method": {"type": "string", "minLength": 1},
+        "evidence": {"$ref": "#/definitions/evidence"}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["headline", "overview", "decisions", "actions", "evidence"],
+      "properties": {
+        "headline": {"type": "string"},
+        "overview": {"type": "string"},
+        "decisions": {"type": "array", "items": {"type": "string"}},
+        "actions": {"type": "array", "items": {"type": "string"}},
+        "evidence": {"$ref": "#/definitions/evidence"}
+      }
+    },
+    "speakers": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["name", "role", "focus", "evidence"], "properties": {"name": {"type": "string"}, "role": {"type": "string"}, "focus": {"type": "string"}, "evidence": {"$ref": "#/definitions/evidence"}}}},
+    "highlights": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["title", "speaker", "start", "end", "clip", "quote", "why", "evidence"], "properties": {"title": {"type": "string"}, "speaker": {"type": "string"}, "start": {"$ref": "#/definitions/timestamp"}, "end": {"$ref": "#/definitions/timestamp"}, "clip": {"type": "string"}, "quote": {"type": "string"}, "why": {"type": "string"}, "evidence": {"$ref": "#/definitions/evidence"}}}},
+    "timeline": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["time", "speaker", "title", "detail", "evidence"], "properties": {"time": {"$ref": "#/definitions/timestamp"}, "speaker": {"type": "string"}, "title": {"type": "string"}, "detail": {"type": "string"}, "evidence": {"$ref": "#/definitions/evidence"}}}},
+    "mindmap": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["topic", "items"], "properties": {"topic": {"type": "string"}, "items": {"type": "array", "items": {"type": "string"}}}}},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  }
+}
