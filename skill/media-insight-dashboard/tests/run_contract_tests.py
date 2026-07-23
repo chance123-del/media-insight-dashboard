@@ -3,13 +3,14 @@
 import importlib.util
 from pathlib import Path
 
-path = Path(__file__).with_name("test_contracts.py")
-spec = importlib.util.spec_from_file_location("contract_tests", path)
-module = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(module)
+test_files = [Path(__file__).with_name("test_contracts.py"), Path(__file__).with_name("test_core.py")]
 
-tests = sorted(name for name in dir(module) if name.startswith("test_"))
-for name in tests:
-    getattr(module, name)()
-    print(f"PASS {name}")
-print(f"{len(tests)} contract tests passed.")
+for path in test_files:
+    spec = importlib.util.spec_from_file_location("contract_tests", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    tests = sorted(name for name in dir(module) if name.startswith("test_"))
+    for name in tests:
+        getattr(module, name)()
+        print(f"PASS {path.name}:{name}")
+print("Contract and core tests passed.")

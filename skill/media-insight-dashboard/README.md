@@ -14,4 +14,10 @@ For local contract checks, install `requirements.txt` and run:
 python -m pytest skill/media-insight-dashboard/tests
 ```
 
+## Core / adapter boundary
+
+`src/media_insight/core.py` exposes `analyze_media(AnalysisRequest, ...)`. It receives a media path plus injected `ModelProvider` and `MediaProcessor` implementations; the core does not import `argparse`, read environment variables, construct an OpenAI client, or print. The injectable transformation callbacks keep the current prompt/normalization behavior reusable while provider and platform adapters evolve.
+
+`scripts/process_media.py` is the local CLI adapter. `scripts/cli_adapters.py` is the only current location for environment lookup, OpenAI-compatible SDK construction, ffmpeg/ffprobe discovery, and subprocess media operations. A future Agent-platform adapter must implement the two protocols in `src/media_insight/providers.py`, then pass platform file handles and artifact storage through its own boundary.
+
 For platform integration, adapt platform file handles, short-lived credentials, artifact references, progress, cancellation, and audit IDs outside the core analysis logic. Do not add keys, long-lived signed URLs, or private media bytes to Skill logs or result metadata.
