@@ -1,0 +1,107 @@
+{
+  "overview": "The video is a news report from CCTV News covering the 2026 World AI Conference and High-Level Meeting on Global AI Governance, held in Shanghai. It features a reporter speaking in a large conference hall, interspersed with visuals of AI technologies, robots, and circuit boards, emphasizing the theme of 'Intelligent Partners Co-Creating the Future.' The report highlights the importance of global cooperation in AI development and governance, and mentions that President Xi Jinping will deliver a keynote speech at the opening ceremony.",
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "time_range": "00:00:03 - 00:00:08",
+      "content": "The reporter introduces the theme of the conference: 'Intelligent Partners Co-Creating the Future.' He emphasizes that AI development and safety are no longer mutually exclusive but must be addressed together through global collaboration."
+    },
+    {
+      "speaker": "Speaker 1",
+      "time_range": "00:00:17 - 00:00:29",
+      "content": "The reporter elaborates on the significance of the word 'partner' in the theme, explaining that it refers not only to AI technology as a collaborative tool but also to the need for global consensus in AI governance, where nations must act as equal partners."
+    },
+    {
+      "speaker": "Speaker 1",
+      "time_range": "00:00:49 - 00:01:00",
+      "content": "The reporter concludes by noting that President Xi Jinping will deliver a keynote speech at the opening ceremony, outlining China's core concepts and policy proposals on AI development and global governance."
+    }
+  ],
+  "highlights": [
+    "The 2026 World AI Conference and High-Level Meeting on Global AI Governance is held in Shanghai on July 17, 2026.",
+    "The theme 'Intelligent Partners Co-Creating the Future' underscores the dual focus on AI development and safety, requiring global cooperation.",
+    "Visuals of AI technologies, robots, and circuit boards highlight the technological advancements and applications of AI.",
+    "The reporter emphasizes the importance of global consensus and equal partnership in AI governance, with President Xi Jinping set to deliver a keynote speech."
+  ],
+  "timeline": [
+    {
+      "time": "00:00:00 - 00:00:02",
+      "event": "Opening shot of the conference hall with the large blue screen displaying the event title."
+    },
+    {
+      "time": "00:00:03 - 00:00:08",
+      "event": "Reporter begins speaking in the conference hall, introducing the theme of the conference."
+    },
+    {
+      "time": "00:00:09 - 00:00:15",
+      "event": "Visuals of AI technology, including robots and circuit boards, are shown to illustrate the advancements in AI."
+    },
+    {
+      "time": "00:00:17 - 00:00:29",
+      "event": "Reporter continues discussing the significance of 'partner' in the context of AI development and global governance."
+    },
+    {
+      "time": "00:00:30 - 00:00:39",
+      "event": "More visuals of robots in various settings, including warehouses and homes, demonstrate AI applications."
+    },
+    {
+      "time": "00:00:40 - 00:00:50",
+      "event": "Reporter elaborates on the dual meaning of 'partner' — as a technological collaborator and as a global governance concept."
+    },
+    {
+      "time": "00:00:51 - 00:01:00",
+      "event": "The reporter concludes by mentioning President Xi Jinping's keynote speech at the opening ceremony."
+    },
+    {
+      "time": "00:01:01 - 00:01:03",
+      "event": "Closing screen with logos of Douyin and Today's Headlines, encouraging viewers to follow the event."
+    }
+  ],
+  "mindmap": {
+    "central_topic": "2026 World AI Conference & Global AI Governance",
+    "branches": [
+      {
+        "branch": "Conference Theme",
+        "details": [
+          "Intelligent Partners Co-Creating the Future",
+          "Emphasis on AI development and safety as complementary, not mutually exclusive"
+        ]
+      },
+      {
+        "branch": "Global Governance",
+        "details": [
+          "Need for global consensus",
+          "Equal partnership among nations",
+          "Collective efforts in AI governance"
+        ]
+      },
+      {
+        "branch": "Technological Advancements",
+        "details": [
+          "Visuals of robots in warehouses and homes",
+          "AI applications in various industries",
+          "Circuit boards and AI hardware"
+        ]
+      },
+      {
+        "branch": "Keynote Speech",
+        "details": [
+          "President Xi Jinping to deliver keynote speech",
+          "Outline of China's core concepts and policy proposals on AI"
+        ]
+      }
+    ]
+  },
+  "decisions": [
+    "The conference will focus on the dual importance of AI development and safety, requiring global collaboration.",
+    "The theme 'Intelligent Partners Co-Creating the Future' reflects the need for AI to be seen as a collaborative tool and for global governance to be based on equal partnership."
+    "President Xi Jinping will deliver a keynote speech outlining China's stance on AI development and governance."
+  ],
+  "actions": [
+    "The reporter is presenting the conference theme and its significance.",
+    "Visuals of AI technologies are being shown to illustrate the advancements and applications.",
+    "The audience is being encouraged to follow the event through social media platforms like Douyin and Today's Headlines."
+  ],
+  "confidence_notes": "The information presented is based on the reporter's narration and visual content. The mention of President Xi Jinping's keynote speech is presented as a planned event, and the details about the conference theme and global governance are derived from the reporter's commentary. The visuals of AI technologies are used to support the narrative but are not independently verified."
+}
+```

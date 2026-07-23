@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
+Thumbs.db
+
+node_modules/
+
+project/video-analysis/chunks/
+project/video-analysis/clips/
+project/video-analysis/dashboard/
+project/video-analysis/dashboard-rebuilt/
+
+.env
+.env.*

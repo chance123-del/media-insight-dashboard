@@ -1,0 +1,110 @@
+{
+  "overview": "This video is a news report from CCTV News covering the 2026 World AI Conference and High-Level Meeting on Global AI Governance, held in Shanghai. The report features a male news anchor, Kang Hui, who introduces the event, its significance, and highlights key developments in AI technology, including humanoid robots serving as volunteers, the shift from model competition to practical application, and China’s efforts to bridge the global AI divide and emphasize AI governance and safety.",
+  "speakers": [
+    {
+      "name": "Kang Hui",
+      "role": "News Anchor",
+      "description": "A male anchor from CCTV News, dressed in a formal suit, who delivers the report from various locations including outdoors near the conference venue and indoors at the conference hall. He provides context, commentary, and highlights key points about the AI conference and its global implications."
+    }
+  ],
+  "highlights": [
+    "The 2026 World AI Conference and High-Level Meeting on Global AI Governance is taking place in Shanghai on July 17, 2026.",
+    "President Xi Jinping will attend the opening ceremony and deliver a keynote speech.",
+    "The conference emphasizes practical applications of AI rather than just model parameter competitions.",
+    "Over 60 humanoid robots are serving as volunteers at the event, transitioning from exhibition pieces to active participants.",
+    "China is promoting global cooperation, especially with developing countries and European nations, to bridge the global AI divide.",
+    "AI safety and governance are highlighted as equally important as technological advancement."
+  ],
+  "timeline": [
+    {
+      "time": "00:00-00:05",
+      "event": "Anchor Kang Hui introduces the event from an outdoor location with the '2026' sign and Shanghai skyline in the background."
+    },
+    {
+      "time": "00:06-00:08",
+      "event": "A close-up shot of a pink flower sculpture with the Shanghai skyline, including the Oriental Pearl Tower, in the background."
+    },
+    {
+      "time": "00:09-00:10",
+      "event": "A shot of the 'WAIC' sign, indicating the World Artificial Intelligence Conference."
+    },
+    {
+      "time": "00:11-00:12",
+      "event": "Exterior shot of the conference venue building."
+    },
+    {
+      "time": "00:13-00:15",
+      "event": "Anchor Kang Hui stands in front of the conference stage with the official banner displaying the event details."
+    },
+    {
+      "time": "00:16-00:17",
+      "event": "Close-up of the conference banner with flowers in the foreground."
+    },
+    {
+      "time": "00:22-00:23",
+      "event": "Footage of an orange robotic arm handling boxes in a warehouse."
+    },
+    {
+      "time": "00:24-00:25",
+      "event": "A humanoid robot walking while being controlled by a person holding a tablet."
+    },
+    {
+      "time": "00:26-00:27",
+      "event": "A close-up of a robotic hand picking up a basket."
+    },
+    {
+      "time": "00:28-00:29",
+      "event": "A humanoid robot sitting at a table, holding a cup."
+    },
+    {
+      "time": "00:30-00:31",
+      "event": "An overhead shot of the conference hall with attendees and booths."
+    },
+    {
+      "time": "00:32-00:33",
+      "event": "A close-up of a humanoid robot’s head with Chinese characters '远征' (Expedition)."
+    },
+    {
+      "time": "00:34-00:35",
+      "event": "A close-up of a robot’s hand holding a small object."
+    },
+    {
+      "time": "00:36-00:37",
+      "event": "Anchor Kang Hui continues his report in front of the conference stage."
+    },
+    {
+      "time": "00:38-00:40",
+      "event": "Wide shot of the empty conference hall with the stage and banner visible."
+    },
+    {
+      "time": "00:41-00:42",
+      "event": "Close-up of the podium with flowers and the WAIC logo."
+    },
+    {
+      "time": "00:43-01:00",
+      "event": "Anchor Kang Hui concludes his report, emphasizing the importance of AI governance and global cooperation."
+    }
+  ],
+  "mindmap": {
+    "main_topic": "2026 World AI Conference & High-Level Meeting on Global AI Governance",
+    "subtopics": [
+      "Event Details: Date, Location, Key Attendee (President Xi Jinping)",
+      "Focus on Practical Applications: Shift from model competition to real-world value",
+      "Humanoid Robots as Volunteers: Transition from exhibits to active participants",
+      "Global Cooperation: Involvement of developing countries and European nations",
+      "AI Governance and Safety: Emphasis on ethical and secure AI development"
+    ]
+  },
+  "decisions": [
+    "The conference prioritizes practical AI applications over theoretical model competitions.",
+    "China is actively promoting global collaboration to address the AI divide, especially with developing nations.",
+    "AI safety and governance are being integrated into the core agenda of the conference."
+  ],
+  "actions": [
+    "The anchor provides live coverage and commentary on the event.",
+    "Humanoid robots are deployed as volunteers to assist attendees.",
+    "Conference organizers are showcasing AI technologies and fostering international partnerships."
+  ],
+  "confidence_notes": "The video is a professionally produced news segment from CCTV News, with clear visuals and structured narration. The information presented is consistent with the official agenda of the 2026 World AI Conference, and the anchor’s commentary aligns with China’s broader narrative on AI development and global governance. The inclusion of humanoid robots and international participation reflects current trends in AI adoption and diplomacy."
+}
+```

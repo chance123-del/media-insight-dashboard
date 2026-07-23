@@ -1,0 +1,4 @@
+interface:
+  display_name: "音视频洞察仪表盘"
+  short_description: "从音视频提炼重点发言、关键片段、时间线与总结报告界面"
+  default_prompt: "Use $media-insight-dashboard to extract, summarize, and present this audio or video."
