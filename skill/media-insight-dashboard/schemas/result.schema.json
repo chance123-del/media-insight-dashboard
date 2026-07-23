@@ -35,9 +35,9 @@
     "request_id": {"type": "string", "minLength": 1},
     "run": {"type": "object", "additionalProperties": false, "required": ["run_id", "skill_version", "method"], "properties": {"run_id": {"type": "string", "minLength": 1}, "skill_version": {"type": "string", "minLength": 1}, "method": {"type": "string", "minLength": 1}, "audit_id": {"type": "string"}, "input_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}}},
     "analysis": {"anyOf": [{"$ref": "analysis.schema.json"}, {"type": "null"}]},
-    "artifacts": {"type": "array", "items": {"$ref": "#/definitions/artifact"}},
+    "artifacts": {"type": "array", "items": {"$ref": "https://media-insight-dashboard/schemas/result.schema.json#/definitions/artifact"}},
     "warnings": {"type": "array", "items": {"type": "string"}},
-    "errors": {"type": "array", "items": {"$ref": "#/definitions/error"}},
+    "errors": {"type": "array", "items": {"$ref": "https://media-insight-dashboard/schemas/result.schema.json#/definitions/error"}},
     "metrics": {"type": "object", "additionalProperties": false, "properties": {"duration_seconds": {"type": "number", "minimum": 0}, "media_duration_seconds": {"type": "number", "minimum": 0}, "chunks_processed": {"type": "integer", "minimum": 0}}}
   },
   "allOf": [

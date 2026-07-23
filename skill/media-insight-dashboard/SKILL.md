@@ -9,10 +9,10 @@ Turn a source recording into evidence-linked deliverables. Preserve timestamps a
 
 ## Workflow
 
-1. Inspect the source. Accept a local audio/video file or a directly accessible media URL. For a web page, locate the actual media stream only when access is authorized. Do not bypass access controls.
+1. Inspect the source. The current local adapter accepts an authorized local audio/video file. `platform_file` and `authorized_url` are reserved in the request contract for a future platform adapter; do not bypass access controls.
 2. Set `MEDIA_GATEWAY_BASE_URL`, `MEDIA_GATEWAY_API_KEY`, `MEDIA_TRANSCRIBE_MODEL`, and optionally `MEDIA_MULTIMODAL_MODEL` / `MEDIA_SUMMARY_MODEL`. Keep credentials in environment variables only.
-3. Run `scripts/process_media.py <media> --output-dir <folder>`. The script first attempts `POST /audio/transcriptions` for segment timestamps. If that works, it generates transcript, analysis, report, clips, and dashboard from the verified transcript.
-4. If the gateway rejects `audio.transcriptions`, does not return segments, or only permits general LLM routes, let `scripts/process_media.py` fall back automatically. For supported video formats, it splits the source into short chunks with `ffmpeg`, analyzes each chunk through a multimodal chat model such as `qwen3-omni-flash`, consolidates the results, and records the fallback in `notes`.
+3. For local processing, use `scripts/process_media.py <media> --output-dir <folder> --allow-cloud-processing`. The CLI converts flags into a versioned request contract, writes a machine-readable `result.json`, and prints that result JSON to stdout. Alternatively pass a prepared request through `--request request.json`; the request policy and CLI flag must both explicitly authorize cloud processing.
+4. The script first attempts `POST /audio/transcriptions` for segment timestamps. If that works, it generates transcript, analysis, report, clips, and dashboard from the verified transcript.
 5. Label unverified identities as `Speaker 1`, `Speaker 2`, etc.; never infer a person's name solely from voice. Preserve exact timestamps when transcript segments are available. In fallback mode, treat timestamps as model-derived anchors and say so in the report when certainty is limited.
 6. Identify 4-12 high-value moments. Prefer decisions, commitments, risks, disagreements, metrics, deadlines, questions, and conclusions. Record a concise rationale and exact `start`/`end` timestamps for each.
 7. Cut each requested or selected clip from the original media without re-encoding where feasible. Use `ffmpeg -ss <start> -to <end> -i <input> -c copy <output>`; if a cut starts inaccurately at a keyframe, re-encode that clip and note it.
@@ -57,7 +57,7 @@ $env:MEDIA_GATEWAY_BASE_URL = "https://gateway.example.com/v1"
 $env:MEDIA_GATEWAY_API_KEY = "..."
 $env:MEDIA_TRANSCRIBE_MODEL = "whisper-1"
 $env:MEDIA_MULTIMODAL_MODEL = "qwen3-omni-flash"
-python scripts/process_media.py recording.mp4 --output-dir outputs\recording --language zh
+python scripts/process_media.py recording.mp4 --output-dir outputs\recording --language zh --allow-cloud-processing
 ```
 
 `OPENAI_BASE_URL` and `OPENAI_API_KEY` are accepted as fallbacks. If the gateway confirms support for `POST /audio/transcriptions`, `scripts/process_media.py` will use it. If the gateway only allows general LLM routes, or rejects long video uploads on the transcription endpoint, the script will try the multimodal fallback for supported video files. For fallback mode, make `ffmpeg` and `ffprobe` available through the system `PATH`, `MEDIA_FFMPEG_PATH` / `MEDIA_FFPROBE_PATH`, or workspace `node_modules` such as `ffmpeg-static` and `ffprobe-static`.

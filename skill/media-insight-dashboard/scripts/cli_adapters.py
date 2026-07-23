@@ -4,6 +4,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -40,6 +41,10 @@ def ffmpeg_candidates() -> list[Path]:
 
 def ffprobe_candidates() -> list[Path]:
     return [Path("node_modules/ffprobe-static/bin/win32/x64/ffprobe.exe"), Path("node_modules/ffprobe-static/bin/linux/x64/ffprobe"), Path("ffprobe.exe"), Path("ffprobe")]
+
+
+def slugify(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-") or "clip"
 
 
 class OpenAICompatibleProvider:
@@ -102,7 +107,6 @@ class FfmpegMediaProcessor:
     def create_clips(self, media_path: Path, highlights: list[dict[str, Any]], output_dir: Path) -> int:
         if not self.ffmpeg_path:
             return 0
-        from process_media import slugify
         output_dir.mkdir(parents=True, exist_ok=True)
         created = 0
         for index, highlight in enumerate(highlights, 1):

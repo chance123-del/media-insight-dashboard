@@ -76,6 +76,8 @@ def analyze_media(
             request.language,
         )
         method = "transcription"
+    except TimeoutError:
+        raise
     except Exception as transcription_error:
         if not request.allow_multimodal_fallback:
             raise RuntimeError(f"Transcription failed and multimodal fallback is disabled. Original error: {transcription_error}") from transcription_error

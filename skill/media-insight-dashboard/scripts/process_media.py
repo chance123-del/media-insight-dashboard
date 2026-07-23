@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CLI adapter for the platform-neutral Media Insight Dashboard Skill core."""
+"""Local CLI adapter for the contract-driven Media Insight Dashboard Skill."""
 import argparse
 import json
 import os
@@ -10,7 +10,8 @@ from pathlib import Path
 CORE = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(CORE))
 
-from media_insight.core import AnalysisRequest, analyze_media
+from media_insight.contracts import CONTRACT_VERSION
+from media_insight.service import AnalysisDependencies, handle_request
 from build_dashboard import write_dashboard
 from cli_adapters import (
     FfmpegMediaProcessor,
@@ -20,7 +21,7 @@ from cli_adapters import (
     ffprobe_candidates,
     resolve_binary,
 )
-from contracts import CONTRACT_VERSION, evidence, validate_analysis
+from contracts import evidence
 from transcribe_media import normalize as normalize_transcription
 
 
@@ -99,14 +100,53 @@ def build_report(analysis):
     return "\n".join(lines) + "\n"
 
 
-def write_json(path, payload):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+def build_local_request(args):
+    return {
+        "contract_version": CONTRACT_VERSION,
+        "request_id": args.request_id or f"local-{args.media.stem}",
+        "media": {"source_type": "local_path", "reference": str(args.media), "name": args.media.name},
+        "language": args.language,
+        "transcription_prompt": args.prompt,
+        "outputs": ["analysis", "report", "dashboard", "transcript"] + ([] if args.skip_clips else ["clips"]),
+        "processing_policy": {"allow_cloud_processing": args.allow_cloud_processing},
+    }
+
+
+def load_request(args):
+    if args.request:
+        return json.loads(args.request.read_text(encoding="utf-8"))
+    return build_local_request(args)
+
+
+def dependencies(args):
+    processor = FfmpegMediaProcessor(
+        resolve_binary(args.ffmpeg, "MEDIA_FFMPEG_PATH", ffmpeg_candidates()),
+        resolve_binary(args.ffprobe, "MEDIA_FFPROBE_PATH", ffprobe_candidates()),
+    )
+    return AnalysisDependencies(
+        model_provider=None,
+        model_provider_factory=OpenAICompatibleProvider.from_environment,
+        media_processor=processor,
+        normalize_transcription=normalize_transcription,
+        normalize_analysis=normalize_analysis,
+        analyze_transcript=analyze_transcript,
+        analyze_chunk=analyze_chunk,
+        merge_chunks=merge_chunks,
+        build_report=build_report,
+        write_dashboard=write_dashboard,
+        transcribe_model=args.transcribe_model,
+        summary_model=args.summary_model,
+        multimodal_model=args.multimodal_model,
+        chunk_seconds=args.chunk_seconds,
+    )
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("media", type=Path)
+    parser.add_argument("media", nargs="?", type=Path)
+    parser.add_argument("--request", type=Path, help="Path to a request-contract JSON document.")
+    parser.add_argument("--result", type=Path, help="Path for the result-contract JSON document.")
+    parser.add_argument("--request-id")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--language")
     parser.add_argument("--prompt")
@@ -117,24 +157,24 @@ def main():
     parser.add_argument("--ffmpeg")
     parser.add_argument("--ffprobe")
     parser.add_argument("--skip-clips", action="store_true")
-    parser.add_argument("--allow-cloud-processing", action="store_true", help="Explicitly allow media to be sent to a configured model provider.")
+    parser.add_argument("--allow-cloud-processing", action="store_true", help="Explicitly authorize configured model-provider processing.")
     args = parser.parse_args()
-    if not args.allow_cloud_processing:
-        raise PermissionError("Cloud processing is disabled. Re-run with --allow-cloud-processing after confirming authorization.")
-    provider = OpenAICompatibleProvider.from_environment()
-    processor = FfmpegMediaProcessor(resolve_binary(args.ffmpeg, "MEDIA_FFMPEG_PATH", ffmpeg_candidates()), resolve_binary(args.ffprobe, "MEDIA_FFPROBE_PATH", ffprobe_candidates()))
-    result = analyze_media(AnalysisRequest(args.media, args.output_dir, args.language, args.prompt, args.transcribe_model, args.summary_model, args.multimodal_model, args.chunk_seconds, not args.skip_clips), model_provider=provider, media_processor=processor, normalize_transcription=normalize_transcription, normalize_analysis=normalize_analysis, analyze_transcript=analyze_transcript, analyze_chunk=analyze_chunk, merge_chunks=merge_chunks)
-    validate_analysis(result.analysis)
-    analysis_path, report_path = args.output_dir / "analysis.json", args.output_dir / "report.md"
-    write_json(analysis_path, result.analysis)
-    report_path.write_text(build_report(result.analysis), encoding="utf-8")
-    dashboard_path = write_dashboard(result.analysis, args.output_dir / "dashboard")
-    print(f"Created {analysis_path}\nCreated {report_path}\nCreated {dashboard_path}")
+    if not args.request and not args.media:
+        parser.error("media is required unless --request is provided")
+
+    output_dir = args.output_dir
+    result = handle_request(
+        load_request(args),
+        output_dir=output_dir,
+        dependencies=dependencies(args),
+        allow_cloud_processing=args.allow_cloud_processing,
+    )
+    result_path = args.result or output_dir / "result.json"
+    result_path.parent.mkdir(parents=True, exist_ok=True)
+    result_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(result, ensure_ascii=False))
+    return 0 if result["status"] in {"success", "partial"} else 1
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except Exception as error:
-        print(f"Error: {error}", file=sys.stderr)
-        raise SystemExit(1)
+    raise SystemExit(main())
